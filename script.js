@@ -27,7 +27,7 @@ if('IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];
 /* detail */
 if(document.body.dataset.page==='detail'){
 /* ?m=model; ?i=number is the pre-V10.1 format and still works */
-const qs=new URLSearchParams(location.search),m=qs.get('m'),old=qs.get('i'),idx=PRODUCT_DATA.findIndex(x=>m!==null?x.id===m.toLowerCase():old!==null&&x.old===Number(old)),p=PRODUCT_DATA[idx];
+const qs=new URLSearchParams(location.search),m=qs.get('m')==='ro-membrane-sole-aqua'?'ro-membrane-50-gpd':qs.get('m'),old=qs.get('i'),idx=PRODUCT_DATA.findIndex(x=>m!==null?x.id===m.toLowerCase():old!==null&&x.old===Number(old)),p=PRODUCT_DATA[idx];
 if(!p)location.replace('products.html');else{
 if(m===null)try{history.replaceState(null,'',url(p))}catch(e){}
 document.title=`${p.title} | CIAN HAN`;const md=$('meta[name=description]');md&&md.setAttribute('content',`${p.title}: ${p.description} Request a quote from CIAN HAN.`);
