@@ -42,7 +42,7 @@
 .arrival-image-wrap img{display:block;width:100%;height:100%;max-height:560px;object-fit:contain}
 .arrival-feature:first-of-type .arrival-image-wrap{background:#0f1214}
 .arrival-feature:nth-of-type(3) .arrival-image-wrap{background:#15191b;padding:22px}
-.new-arrival-badge{position:absolute;left:20px;top:20px;z-index:2;padding:7px 12px;background:#8bd52b;color:#0c1113;font-size:11px;font-weight:800;letter-spacing:.14em}
+.new-arrival-badge{position:absolute;left:20px;right:auto;top:20px;z-index:2;padding:7px 12px;background:#8bd52b;color:#0c1113;font-size:11px;font-weight:800;letter-spacing:.14em}
 .arrival-content{padding:18px 20px}
 .arrival-content h3{font-size:42px;line-height:1.05;margin:8px 0 20px;letter-spacing:-.03em}
 .arrival-lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:560px}
@@ -97,3 +97,8 @@ body[data-page=detail] .site-header{background:var(--navy)}
 .arrival-feature-light .arrival-image-wrap img{max-height:520px}
 .arrival-features{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}.arrival-features li{padding:8px 12px;border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink)}
 .arrival-feature-light .arrival-specs{margin-bottom:22px}
+
+/* V10.1 */
+.arrival-actions .btn-primary,.new-arrival-cta .btn-primary{background:var(--navy);color:#fff}
+.detail-meta strong{text-align:right}
+.detail-copy .detail-note{margin:14px 0 0;font-size:12px}
