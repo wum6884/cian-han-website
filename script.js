@@ -3,6 +3,9 @@ const META={'Residential RO Systems':['Residential RO System','Household water p
 /* menu */
 const menuToggle=$('.menu-toggle'),siteNav=$('.site-nav');
 if(menuToggle&&siteNav){const close=()=>{siteNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false')};menuToggle.onclick=()=>{const o=siteNav.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',o)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siteNav.classList.contains('is-open')){close();menuToggle.focus()}});siteNav.addEventListener('click',e=>{if(e.target.closest('a'))close()})}
+/* cookie notice: the site sets no cookies; the choice is kept in localStorage (strictly necessary) */
+const CK='cookie-consent',showConsent=focus=>{if($('.cookie-banner'))return;document.body.insertAdjacentHTML('beforeend',`<div class="cookie-banner" role="region" aria-label="Cookie notice"><p>We do not use tracking or advertising cookies. If we add optional analytics later, they will only run if you accept. <a href="cookies.html">Cookie Policy</a></p><div class="cookie-actions"><button type="button" class="btn" data-c="rejected">Reject</button><button type="button" class="btn" data-c="accepted">Accept</button></div></div>`);const b=$('.cookie-banner');b.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;try{localStorage.setItem(CK,c)}catch(x){}b.remove()});focus&&b.querySelector('button').focus()};
+(()=>{let s=null;try{s=localStorage.getItem(CK)}catch(e){}if(!s)showConsent();document.querySelectorAll('.cookie-settings').forEach(b=>b.addEventListener('click',()=>showConsent(true)))})();
 /* current page */
 (()=>{const cur=document.body.dataset.page==='detail'?'products.html':(location.pathname.split('/').pop()||'index.html');document.querySelectorAll('.site-nav a,.footer-links a').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.includes('#')&&!a.classList.contains('nav-quote')&&h===cur)a.setAttribute('aria-current','page')})})();
 /* broken image fallback */
@@ -39,7 +42,7 @@ const th=$('.detail-thumbs');th&&th.addEventListener('click',e=>{const b=e.targe
 const form=$('#inquiry-form');
 if(form){const dl=$('#model-list');dl&&(dl.innerHTML=['PU-T01','A10S','TZ-800G-2S',...PRODUCT_DATA.map(p=>p.title)].map(t=>`<option value="${esc(t)}">`).join(''));
 const pr=new URLSearchParams(location.search).get('product');if(pr)form.elements.product.value=pr;
-form.addEventListener('submit',e=>{e.preventDefault();const f=form.elements,v=n=>f[n].value.trim();const body=[`Name: ${v('name')}`,`Company: ${v('company')}`,`Email: ${v('email')}`,`Product / model: ${v('product')}`,`Quantity: ${v('quantity')}`,'',v('message')].join('\n');$('#inquiry-status').hidden=false;location.href=`mailto:cianhan.tw@gmail.com?subject=${encodeURIComponent('CIAN HAN Inquiry'+(v('product')?' - '+v('product'):''))}&body=${encodeURIComponent(body)}`})}
+form.addEventListener('submit',e=>{e.preventDefault();const f=form.elements,v=n=>f[n].value.trim();const body=[`Name: ${v('name')}`,`Company: ${v('company')}`,`Product / model: ${v('product')}`,`Quantity: ${v('quantity')}`,'',v('message')].join('\n');$('#inquiry-status').hidden=false;location.href=`mailto:cianhan.tw@gmail.com?subject=${encodeURIComponent('CIAN HAN Inquiry'+(v('product')?' - '+v('product'):''))}&body=${encodeURIComponent(body)}`})}
 
 /* new-arrival galleries */
 document.querySelectorAll('.arrival-gallery').forEach(gl=>{const th=gl.querySelector('.detail-thumbs'),main=gl.querySelector('.arrival-image-wrap img');th&&main&&th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));main.src=b.dataset.src;main.alt=b.dataset.alt||main.alt})});
